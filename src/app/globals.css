@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Theme — "organic electric": muted sage/moss neutrals with two live-wire
+   accents (lime, teal) instead of a flat generic dark-mode gray. Every
+   color used anywhere in this app should trace back to one of these
+   tokens — that's what keeps it from turning into a pile of inline hex
+   codes per component. Swap these values to re-theme the whole app.
+   ========================================================================== */
+@theme {
+  --color-brand-base: #0b1310;
+  --color-brand-surface: #131e19;
+  --color-brand-surface-raised: #1a2822;
+  --color-brand-border: #263831;
+  --color-brand-border-soft: #1d2a24;
+
+  --color-brand-text: #eaf3ec;
+  --color-brand-neutral: #a9bfb3;
+  --color-brand-faint: #6f8478;
+  --color-brand-sage: #92a89e;
+
+  --color-brand-accent: #89e92a;
+  --color-brand-accent-dim: #5ca31e;
+  --color-brand-accent-ink: #0e1a0b;
+  --color-brand-teal: #188199;
+  --color-brand-teal-bright: #23a8c4;
+  --color-brand-gold: #e9b32a;
+  --color-brand-loss: #f2545b;
+
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* Not exposed as Tailwind utilities — only used for the body glow below. */
+:root {
+  --brand-glow-1: #123024;
+  --brand-glow-2: #0e2630;
+}
+
+body {
+  background-color: var(--color-brand-base);
+  background-image:
+    radial-gradient(circle at 12% 8%, var(--brand-glow-1) 0%, transparent 45%),
+    radial-gradient(circle at 88% 92%, var(--brand-glow-2) 0%, transparent 40%);
+  background-attachment: fixed;
+  color: var(--color-brand-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brand-accent);
+  color: var(--color-brand-accent-ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-teal);
+}
